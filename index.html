@@ -31,6 +31,12 @@
 .help-panel article>h3{margin:0 0 8px}
 .help-panel article>button{margin-right:8px}
 .help-image{display:block;max-width:100%;height:auto;margin:12px 0}
+.study-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid var(--line);background:var(--panel);padding:9px;margin-bottom:12px}
+.study-notice[hidden]{display:none}
+.study-controls{position:relative}
+.study-trigger{position:absolute;inset:0;z-index:1;border:0;background:transparent;padding:0}
+.study-trigger:hover{background:transparent}
+.study-trigger:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -360,38 +366,40 @@ if(typeof module!=='undefined')module.exports=BoilerEngine;
 else globalThis.BoilerEngine=BoilerEngine;
 
 const words={
-burner:'Пальник|Burner|Горелка',
-title:'Суднові котельні установки|Marine Boiler Simulator|Судовые котельные установки',menu:'Вибір котла|Boiler selection|Выбор котла',type:'Тип|Type|Тип',
-waterTube:'Водотрубний|Water-tube|Водотрубный',fireTube:'Димогарний|Fire-tube|Огнетрубный',composite:'Комбінований|Composite|Комбинированный',
-d25:'Два барабани, природна циркуляція, верхній пальник.|Two drums, natural circulation, top firing.|Два барабана, естественная циркуляция, верхняя горелка.',
-hf15:'Горизонтальна жарова труба та три ходи газів.|Horizontal furnace tube and three gas passes.|Горизонтальная жаровая труба и три хода газов.',
-vs15:'Незалежні газоходи пальника та головного двигуна.|Separate burner and main-engine gas paths.|Независимые газоходы горелки и главного двигателя.',
-steamCapacity:'Каталогова паропродуктивність|Catalogue steam output|Каталожная паропроизводительность',design:'Розрахунковий тиск|Design pressure|Расчётное давление',
-work:'Пульт|Console|Пульт',piping:'Схема|Mimic|Схема',model:'Модель 3D|3D model|Модель 3D',split:'Пульт + схема|Console + mimic|Пульт + схема',
-trend:'Тренди|Trends|Тренды',events:'Журнал|Log|Журнал',docs:'Документація|Documentation|Документация',exercise:'Завдання|Exercise|Задание',settings:'Налаштування|Settings|Настройки',
-study:'Будова|Construction|Устройство',free:'Експлуатація|Free operation|Эксплуатация',training:'Навчання|Training|Обучение',faults:'Аварії|Fault scenarios|Аварии',exam:'Іспит|Assessment|Экзамен',teacher:'Викладач|Instructor|Преподаватель',
-stopped:'Зупинено|Stopped|Остановлен',ready:'Готовність|Ready|Готовность',purge:'Вентиляція топки|Furnace purge|Вентиляция топки',ignition:'Розпалювання|Ignition|Розжиг',running:'Робота|Running|Работа',stopping:'Зупинка|Stopping|Остановка',trip:'Захист / блокування|Trip / lockout|Защита / блокировка',
-master:'Головний дозвіл|Master enable|Общее разрешение',burn:'Дозвіл пальника|Burner request|Разрешение горелки',start:'Пуск|Start|Пуск',stopButton:'Стоп|Stop|Стоп',pause:'Пауза|Pause|Пауза',resume:'Продовжити|Resume|Продолжить',restart:'Скинути симуляцію|Reset simulation|Сбросить симуляцию',save:'Зберегти|Save|Сохранить',restore:'Завантажити|Restore|Загрузить',saved:'Стан збережено|State saved|Состояние сохранено',loaded:'Стан відновлено|State restored|Состояние восстановлено',storageError:'Стан недоступний або пошкоджений|Save unavailable or invalid|Состояние недоступно или повреждено',
-pressure:'Тиск пари|Steam pressure|Давление пара',temp:'Вода|Boiler water|Вода',steamTemp:'Температура пари|Steam temperature|Температура пара',level:'Рівень води|Water level|Уровень воды',trueLevel:'Фактичний рівень|True level|Фактический уровень',feedPressure:'Тиск живлення|Feed pressure|Давление питания',fuelPressure:'Тиск палива|Fuel pressure|Давление топлива',fuelTemp:'Температура палива|Fuel temperature|Температура топлива',stack:'Температура газів|Stack temperature|Температура газов',feedRate:'Витрата живильної води|Feed flow|Расход питательной воды',steamRate:'Витрата пари|Steam flow|Расход пара',fuelRate:'Витрата палива|Fuel flow|Расход топлива',evaporation:'Паропродуктивність|Steam generation|Паропроизводительность',power:'Потужність пальника|Firing rate|Мощность горелки',efficiency:'ККД передачі теплоти|Heat capture efficiency|КПД передачи теплоты',wall:'Температура металу|Metal temperature|Температура металла',engine:'Навантаження ГД|Main engine load|Нагрузка ГД',engineGas:'Температура вихлопу ГД|Main engine exhaust temperature|Температура выхлопа ГД',circulationRate:'Циркуляція|Circulation|Циркуляция',qEngine:'Теплота від ГД|Exhaust heat input|Теплота от ГД',
-combustion:'Пальник і тяга|Burner and draft|Горелка и тяга',feedSystem:'Живлення і паровідвід|Feedwater and steam|Питание и пароотвод',safety:'Сигналізація та захист|Alarms and protection|Сигнализация и защита',consumers:'Споживачі пари|Steam users|Потребители пара',fuelHeat:'Підігрів важкого палива|Heavy fuel heater|Подогрев тяжёлого топлива',tanks:'Паливні танки|Fuel tanks|Топливные танки',oilHeat:'Підігрів масла|Lube oil heater|Подогрев масла',waterHeat:'Підігрів води|Water heater|Подогрев воды',quarters:'Опалення|Space heating|Отопление',hotWater:'Гаряча вода|Domestic hot water|Горячая вода',treatment:'Паливопідготовка|Fuel treatment|Топливоподготовка',
-feedA:'Живильний насос A|Feed pump A|Питательный насос A',feedB:'Живильний насос B|Feed pump B|Питательный насос B',fuelA:'Паливний насос A|Fuel pump A|Топливный насос A',fuelB:'Паливний насос B|Fuel pump B|Топливный насос B',fan:'Дуттьовий вентилятор|Forced-draft fan|Дутьевой вентилятор',air:'Повітряна заслінка|Air damper|Воздушная заслонка',steam:'Головний паровий клапан|Main steam valve|Главный паровой клапан',feed:'Живильний клапан|Feed control valve|Питательный клапан',bottom:'Нижнє продування|Bottom blowdown|Нижняя продувка',surface:'Верхнє продування|Surface blowdown|Верхняя продувка',setPressure:'Уставка тиску|Pressure setpoint|Уставка давления',
-control:'Режим керування|Control mode|Режим управления',estop:'Аварійний стоп|Emergency stop|Аварийный стоп',release:'Відпустити аварійний стоп|Release emergency stop|Отпустить аварийный стоп',ack:'Квитувати|Acknowledge|Квитировать',reset:'Скинути захист|Reset trip|Сбросить защиту',silence:'Вимкнути сирену|Mute alarm|Отключить сирену',lamp:'Тест ламп|Lamp test|Тест ламп',flame:'Факел|Flame|Факел',on:'Увімкнено|On|Включено',off:'Вимкнено|Off|Выключено',manual:'Ручний|Manual|Ручной',auto:'Автоматичний|Automatic|Автоматический',
-warning:'Попередження|Warning|Предупреждение',action:'Дія|Action|Действие',state:'Стан|State|Состояние',boiler:'Котел|Boiler|Котёл',all:'Усі|All|Все',filter:'Фільтр|Filter|Фильтр',clear:'Норма|Normal|Норма',
-highPressure:'Високий тиск пари|High steam pressure|Высокое давление пара',lowPressure:'Низький тиск пари|Low steam pressure|Низкое давление пара',lowWater:'Низький рівень води|Low water level|Низкий уровень воды',lowLowWater:'Критично низький рівень|Low-low water level|Критически низкий уровень',highWater:'Високий рівень води|High water level|Высокий уровень воды',
-flameLoss:'Згасання факела|Flame failure|Погасание факела',ignitionFail:'Невдале розпалювання|Ignition failure|Неудачный розжиг',burnerFault:'Відмова пальника|Burner fault|Отказ горелки',lowFuel:'Низький тиск палива|Low fuel pressure|Низкое давление топлива',lowAir:'Недостатня подача повітря|Low combustion air|Недостаточная подача воздуха',fanFail:'Відмова вентилятора|Fan failure|Отказ вентилятора',overheat:'Перегрів поверхонь|Heating surface overtemperature|Перегрев поверхностей',highStack:'Висока температура газів|High stack temperature|Высокая температура газов',circulation:'Порушення циркуляції|Circulation fault|Нарушение циркуляции',tubeLeak:'Розрив трубки|Tube rupture|Разрыв трубки',leak:'Витік|Leak|Утечка',levelSensor:'Відмова датчика рівня|Level sensor fault|Отказ датчика уровня',pressureSensor:'Відмова датчика тиску|Pressure sensor fault|Отказ датчика давления',soot:'Забруднення сажею|Soot fouling|Загрязнение сажей',scale:'Накип|Scale|Накипь',blackout:'Втрата електроживлення|Blackout|Потеря электропитания',lowTank:'Мало води в танку|Feed tank low|Мало воды в танке',
-cleared:'Умова усунена|Condition cleared|Условие устранено',injected:'Введено відмову|Fault injected|Введён отказ',removed:'Відмову усунено|Fault cleared|Отказ устранён',energized:'Увімкнено|Energized|Включено',deenergized:'Вимкнено|De-energized|Выключено',startDenied:'Пуск пальника заблоковано|Burner start inhibited|Пуск горелки заблокирован',resetDenied:'Скидання або пуск заблоковано|Reset or start inhibited|Сброс или пуск заблокирован',milestone:'Етап виконано|Milestone completed|Этап выполнен',load:'Зміна навантаження|Load change|Изменение нагрузки',
-water:'Вода|Water|Вода',vapor:'Пара|Steam|Пар',oil:'Паливо|Fuel|Топливо',gases:'Димові гази|Flue gas|Дымовые газы',exhaust:'Вихлоп ГД|Engine exhaust|Выхлоп ГД',airStream:'Повітря|Air|Воздух',condensate:'Конденсат|Condensate|Конденсат',tank:'Живильний танк|Feed tank|Питательный танк',oilTank:'Витратний танк|Service tank|Расходный танк',strainer:'Фільтр|Strainer|Фильтр',checkValve:'Зворотний клапан|Check valve|Обратный клапан',header:'Паровий колектор|Steam header|Паровой коллектор',trap:'Конденсатовідвідник|Steam trap|Конденсатоотводчик',blowTank:'Продувочна ємність|Blowdown tank|Продувочная ёмкость',relief:'Запобіжний клапан|Safety valve|Предохранительный клапан',outlet:'Газовідвід|Uptake|Газоотвод',bank:'Трубний пучок|Generating bank|Трубный пучок',gasPasses:'Три ходи газів|Three gas passes|Три хода газов',twoSections:'Дві секції|Two sections|Две секции',
-inspect:'Обраний вузол|Selected component|Выбранный узел',focus3d:'Показати в 3D|Locate in 3D|Показать в 3D',full:'Повний екран|Fullscreen|Полный экран',selected:'Виберіть вузол на схемі або в 3D.|Select a component on the mimic or in 3D.|Выберите узел на схеме или в 3D.',
-acknowledged:'Сигнал квитовано|Alarm acknowledged|Сигнал квитирован',clearedLabel:'Умову усунено|Condition cleared|Условие устранено',empty:'Записів немає|No records|Записей нет',time:'Час|Time|Время',equipment:'Обладнання|Equipment|Оборудование',export:'Експорт CSV|Export CSV|Экспорт CSV',results:'Експорт результату|Export result|Экспорт результата',
-cold:'Холодний пуск|Cold start|Холодный пуск',loadTask:'Зміна парового навантаження|Steam demand change|Изменение паровой нагрузки',reserve:'Резервний насос|Standby pump|Резервный насос',flameTask:'Згасання факела|Flame failure|Погасание факела',waterTask:'Низький рівень води|Low water level|Низкий уровень воды',exhaustTask:'Використання вихлопу ГД|Use of main-engine exhaust|Использование выхлопа ГД',stopTask:'Штатна зупинка|Normal shutdown|Штатная остановка',
-workingPressure:'Досягти робочого тиску|Reach working pressure|Достичь рабочего давления',loadChange:'Додати споживача|Add a steam user|Добавить потребителя',reserveRunning:'Увімкнути резервний насос|Run standby pump|Запустить резервный насос',levelStable:'Відновити рівень|Recover water level|Восстановить уровень',tripped:'Зафіксувати спрацювання захисту|Record trip|Зафиксировать срабатывание защиты',engineLoad:'Підняти навантаження ГД|Increase main engine load|Поднять нагрузку ГД',done:'Завдання виконано|Exercise completed|Задание выполнено',errors:'Відхилені команди|Rejected commands|Отклонённые команды',noHints:'У режимі іспиту підказки приховано.|Hints are hidden during assessment.|В режиме экзамена подсказки скрыты.',faultControl:'Керування відмовами|Fault controls|Управление отказами',repair:'Усунути відмову|Clear fault|Устранить отказ',initialState:'Початковий стан|Initial state|Начальное состояние',hot:'Прогрітий|Hot|Прогретый',low:'Низький рівень|Low level|Низкий уровень',apply:'Застосувати|Apply|Применить',
-volume:'Гучність|Volume|Громкость',sounds:'Звуки|Sounds|Звуки',quality:'Якість 3D|3D quality|Качество 3D',high:'Висока|High|Высокое',normal:'Звичайна|Normal|Обычное',lowQuality:'Економна|Economy|Экономное',switchSound:'Перемикачі|Switches|Переключатели',processSound:'Робота обладнання|Machinery|Работа оборудования',alarmSound:'Сирена|Alarm|Сирена',history:'Історія|History|История',live:'Поточні дані|Live|Текущие данные',window:'Інтервал|Window|Интервал',
- airFlow:'Витрата повітря|Air flow|Расход воздуха',returnFlow:'Витрата конденсату|Condensate flow|Расход конденсата',reliefFlow:'Скид пари|Relief flow|Сброс пара',blowRate:'Витрата продування|Blowdown flow|Расход продувки',
- wrongDiagnosis:'Обрана причина не підтверджена|Selected diagnosis was not confirmed|Выбранная причина не подтверждена',
- trainingNote:'Параметри автоматики й суднової обв’язки навчальні. Каталогові числа наведено окремо. Використовуйте тренажер для навчальних вправ.|Controls and ship piping use training assumptions. Catalogue figures are shown separately. Use the simulator for classroom exercises.|Параметры автоматики и судовой обвязки учебные. Каталожные данные приведены отдельно. Используйте тренажёр для учебных упражнений.'
+burner:'Пальник|Burner',
+title:'Суднові котельні установки|Marine Boiler Simulator',menu:'Вибір котла|Boiler selection',type:'Тип|Type',
+waterTube:'Водотрубний|Water-tube',fireTube:'Вогнетрубний|Fire-tube',composite:'Комбінований|Composite',
+d25:'Два барабани, природна циркуляція, верхній пальник.|Two drums, natural circulation, top firing.',
+hf15:'Горизонтальна жарова труба та три ходи газів.|Horizontal furnace tube and three gas passes.',
+vs15:'Незалежні газоходи пальника та головного двигуна.|Separate burner and main-engine gas paths.',
+steamCapacity:'Каталогова паропродуктивність|Catalogue steam output',design:'Розрахунковий тиск|Design pressure',
+work:'Пульт|Console',piping:'Схема|Mimic',model:'Модель 3D|3D model',split:'Пульт + схема|Console + mimic',
+trend:'Тренди|Trends',events:'Журнал|Log',docs:'Документація|Documentation',exercise:'Завдання|Exercise',settings:'Налаштування|Settings',
+study:'Будова|Construction',free:'Експлуатація|Free operation',training:'Навчання|Training',faults:'Аварії|Fault scenarios',exam:'Іспит|Assessment',teacher:'Викладач|Instructor',
+studyNotice:'Для роботи з пультом перейдіть у режим «Експлуатація».|Switch to Free operation to use the console.',
+switchToOperation:'Перейти до експлуатації|Switch to free operation',
+stopped:'Зупинено|Stopped',ready:'Готовність|Ready',purge:'Вентиляція топки|Furnace purge',ignition:'Розпалювання|Ignition',running:'Робота|Running',stopping:'Зупинка|Stopping',trip:'Захист / блокування|Trip / lockout',
+master:'Головний дозвіл|Master enable',burn:'Дозвіл пальника|Burner request',start:'Пуск|Start',stopButton:'Стоп|Stop',pause:'Пауза|Pause',resume:'Продовжити|Resume',restart:'Скинути симуляцію|Reset simulation',save:'Зберегти|Save',restore:'Завантажити|Restore',saved:'Стан збережено|State saved',loaded:'Стан відновлено|State restored',storageError:'Стан недоступний або пошкоджений|Save unavailable or invalid',
+pressure:'Тиск пари|Steam pressure',temp:'Вода|Boiler water',steamTemp:'Температура пари|Steam temperature',level:'Рівень води|Water level',trueLevel:'Фактичний рівень|True level',feedPressure:'Тиск живлення|Feed pressure',fuelPressure:'Тиск палива|Fuel pressure',fuelTemp:'Температура палива|Fuel temperature',stack:'Температура димових газів|Flue gas temperature',feedRate:'Витрата живильної води|Feed flow',steamRate:'Витрата пари|Steam flow',fuelRate:'Витрата палива|Fuel flow',evaporation:'Паропродуктивність|Steam generation',power:'Потужність пальника|Firing rate',efficiency:'ККД передачі теплоти|Heat capture efficiency',wall:'Температура металу|Metal temperature',engine:'Навантаження ГД|Main engine load',engineGas:'Температура вихлопу ГД|Main engine exhaust temperature',circulationRate:'Циркуляція|Circulation',qEngine:'Теплота від ГД|Exhaust heat input',
+combustion:'Пальник і тяга|Burner and draft',feedSystem:'Живлення і паровідвід|Feedwater and steam',safety:'Сигналізація та захист|Alarms and protection',consumers:'Споживачі пари|Steam users',fuelHeat:'Підігрів важкого палива|Heavy fuel heater',tanks:'Паливні танки|Fuel tanks',oilHeat:'Підігрів масла|Lube oil heater',waterHeat:'Підігрів води|Water heater',quarters:'Опалення|Space heating',hotWater:'Гаряча вода|Domestic hot water',treatment:'Паливопідготовка|Fuel treatment',
+feedA:'Живильний насос A|Feed pump A',feedB:'Живильний насос B|Feed pump B',fuelA:'Паливний насос A|Fuel pump A',fuelB:'Паливний насос B|Fuel pump B',fan:'Дуттьовий вентилятор|Forced-draft fan',air:'Повітряна заслінка|Air damper',steam:'Головний паровий клапан|Main steam valve',feed:'Живильний клапан|Feed control valve',bottom:'Нижнє продування|Bottom blowdown',surface:'Верхнє продування|Surface blowdown',setPressure:'Уставка тиску|Pressure setpoint',
+control:'Режим керування|Control mode',estop:'Аварійний стоп|Emergency stop',release:'Відпустити аварійний стоп|Release emergency stop',ack:'Квитувати|Acknowledge',reset:'Скинути захист|Reset trip',silence:'Вимкнути сирену|Mute alarm',lamp:'Тест ламп|Lamp test',flame:'Факел|Flame',on:'Увімкнено|On',off:'Вимкнено|Off',manual:'Ручний|Manual',auto:'Автоматичний|Automatic',
+warning:'Попередження|Warning',action:'Дія|Action',state:'Стан|State',boiler:'Котел|Boiler',all:'Усі|All',filter:'Фільтр|Filter',clear:'Норма|Normal',
+highPressure:'Високий тиск пари|High steam pressure',lowPressure:'Низький тиск пари|Low steam pressure',lowWater:'Низький рівень води|Low water level',lowLowWater:'Критично низький рівень|Low-low water level',highWater:'Високий рівень води|High water level',
+flameLoss:'Згасання факела|Flame failure',ignitionFail:'Невдале розпалювання|Ignition failure',burnerFault:'Відмова пальника|Burner fault',lowFuel:'Низький тиск палива|Low fuel pressure',lowAir:'Недостатня подача повітря|Low combustion air',fanFail:'Відмова вентилятора|Fan failure',overheat:'Перегрів поверхонь|Heating surface overtemperature',highStack:'Висока температура димових газів|High flue gas temperature',circulation:'Порушення циркуляції|Circulation fault',tubeLeak:'Розрив трубки|Tube rupture',leak:'Витік|Leak',levelSensor:'Відмова датчика рівня|Level sensor fault',pressureSensor:'Відмова датчика тиску|Pressure sensor fault',soot:'Забруднення сажею|Soot fouling',scale:'Накип|Scale',blackout:'Втрата електроживлення|Blackout',lowTank:'Мало води в танку|Feed tank low',
+cleared:'Умова усунена|Condition cleared',injected:'Введено відмову|Fault injected',removed:'Відмову усунено|Fault cleared',energized:'Увімкнено|Energized',deenergized:'Вимкнено|De-energized',startDenied:'Пуск пальника заблоковано|Burner start inhibited',resetDenied:'Скидання або пуск заблоковано|Reset or start inhibited',milestone:'Етап виконано|Milestone completed',load:'Зміна навантаження|Load change',
+water:'Вода|Water',vapor:'Пара|Steam',oil:'Паливо|Fuel',gases:'Димові гази|Flue gas',exhaust:'Вихлоп ГД|Engine exhaust',airStream:'Повітря|Air',condensate:'Конденсат|Condensate',tank:'Живильний танк|Feed tank',oilTank:'Витратний танк|Service tank',strainer:'Фільтр|Strainer',checkValve:'Зворотний клапан|Check valve',header:'Паровий колектор|Steam header',trap:'Конденсатовідвідник|Steam trap',blowTank:'Продувочна ємність|Blowdown tank',relief:'Запобіжний клапан|Safety valve',outlet:'Газовідвід|Uptake',bank:'Трубний пучок|Generating bank',gasPasses:'Три ходи газів|Three gas passes',twoSections:'Дві секції|Two sections',
+inspect:'Обраний вузол|Selected component',focus3d:'Показати в 3D|Locate in 3D',full:'Повний екран|Fullscreen',selected:'Виберіть вузол на схемі або в 3D.|Select a component on the mimic or in 3D.',
+acknowledged:'Сигнал квитовано|Alarm acknowledged',clearedLabel:'Умову усунено|Condition cleared',empty:'Записів немає|No records',time:'Час|Time',equipment:'Обладнання|Equipment',export:'Експорт CSV|Export CSV',results:'Експорт результату|Export result',
+cold:'Холодний пуск|Cold start',loadTask:'Зміна парового навантаження|Steam demand change',reserve:'Резервний насос|Standby pump',flameTask:'Згасання факела|Flame failure',waterTask:'Низький рівень води|Low water level',exhaustTask:'Використання вихлопу ГД|Use of main-engine exhaust',stopTask:'Штатна зупинка|Normal shutdown',
+workingPressure:'Досягти робочого тиску|Reach working pressure',loadChange:'Додати споживача|Add a steam user',reserveRunning:'Увімкнути резервний насос|Run standby pump',levelStable:'Відновити рівень|Recover water level',tripped:'Зафіксувати спрацювання захисту|Record trip',engineLoad:'Підняти навантаження ГД|Increase main engine load',done:'Завдання виконано|Exercise completed',errors:'Відхилені команди|Rejected commands',noHints:'У режимі іспиту підказки приховано.|Hints are hidden during assessment.',faultControl:'Керування відмовами|Fault controls',repair:'Усунути відмову|Clear fault',initialState:'Початковий стан|Initial state',hot:'Прогрітий|Hot',low:'Низький рівень|Low level',apply:'Застосувати|Apply',
+volume:'Гучність|Volume',sounds:'Звуки|Sounds',quality:'Якість 3D|3D quality',high:'Висока|High',normal:'Звичайна|Normal',lowQuality:'Економна|Economy',switchSound:'Перемикачі|Switches',processSound:'Робота обладнання|Machinery',alarmSound:'Сирена|Alarm',history:'Історія|History',live:'Поточні дані|Live',window:'Інтервал|Window',
+ airFlow:'Витрата повітря|Air flow',returnFlow:'Витрата конденсату|Condensate flow',reliefFlow:'Скид пари|Relief flow',blowRate:'Витрата продування|Blowdown flow',
+ wrongDiagnosis:'Обрана причина не підтверджена|Selected diagnosis was not confirmed',
+ trainingNote:'Параметри автоматики й суднової обв’язки навчальні. Каталогові числа наведено окремо. Використовуйте тренажер для навчальних вправ.|Controls and ship piping use training assumptions. Catalogue figures are shown separately. Use the simulator for classroom exercises.'
 };
 const scenarioNames={cold:'cold',load:'loadTask',reserve:'reserve',flame:'flameTask',water:'waterTask',exhaust:'exhaustTask',stop:'stopTask'};
-const langIndex={uk:0,en:1,ru:2};
+const langIndex={uk:0,en:1};
 const tr=(key,language)=>words[key]?.split('|')[langIndex[language]]??key;
 
 
@@ -635,7 +643,9 @@ function panel(){
  if(c.type==='waterTube')readings.push('circulationRate');
  if(c.exhaust)readings.push('engineGas','qEngine');
  return `<section class="rack instruments" aria-label="${tx('equipment')}"><div class="meters">${meter('pressure',Math.ceil(c.design/4)*4)}${meter('level',100)}${meter('temp',240)}</div>
- <div class="digital-grid">${readings.map(digital).join('')}</div></section><div class="racks">
+ <div class="digital-grid">${readings.map(digital).join('')}</div></section>
+ ${state.mode==='study'?`<aside class="study-notice" hidden><span role="status">${tx('studyNotice')}</span><button type="button" class="green" data-open="${state.id}" data-mode="free">${tx('switchToOperation')}</button></aside>`:''}
+ <div class="racks${state.mode==='study'?' study-controls':''}">
  ${group('combustion',`<div class="control-row">${button('start','start','green')}${button('stopButton','stop')}${light('flame')}</div>
  <label class="field">${tx('control')} <select data-ctl="control">${selectOptions(['off','manual','auto'],state.ctl.control)}</select></label>
  <div class="control-grid">${['master','burn','fuelA','fuelB','fan'].map(k=>toggle(k,k)).join('')}</div>
@@ -644,12 +654,13 @@ function panel(){
  ${['steam','feed','bottom','surface'].map(k=>slider(k,k)).join('')}`)}
  ${group('consumers',consumerControls())}
  ${group('safety',`<div class="control-row">${button('estop','estop','estop')}${button('release','release')}</div><div class="control-row">${button('ack','ack')}${button('reset','reset')}</div><div class="control-grid">${toggle('silence','silence')}${toggle('lamp','lamp')}</div>`)}
+ ${state.mode==='study'?`<button type="button" class="study-trigger" data-act="study-hint" aria-label="${tx('studyNotice')}"></button>`:''}
  </div>`;
 }
 function menu(){
  return `<div class="landing"><h1>${tx('title')}</h1><div class="cards">${Object.entries(BOILERS).map(([id,c])=>`
  <article class="boiler-card"><img src="${ASSETS[id].preview}" alt="${c.name}">
- <div><span class="type">${tx(c.type)}</span><h2>${c.name}</h2><p>${tx(id)}</p>
+ <div><span class="type">${tx(c.type)}</span><h2>${c.name}</h2>
  <dl><div><dt>${tx('steamCapacity')}</dt><dd>${number(c.nom,c.nom%1?1:0)} t/h</dd></div>
  <div><dt>${tx('design')}</dt><dd>${c.design} bar(g)</dd></div></dl>
  <div class="mode-list">${['study','free','training','faults','exam'].map(k=>`<button data-open="${id}" data-mode="${k}">${tx(k)}</button>`).join('')}</div></div></article>`).join('')}</div>
@@ -700,9 +711,9 @@ function docsPanel(){
 }
 function shell(){
  document.title=tx('title');document.documentElement.lang=settings.language;
- header.innerHTML=`<div class="mast"><button data-act="menu" class="brand">${tx('title')}</button>
+ header.innerHTML=`<div class="mast">${state?button('menu','menu'):''}
  ${state?`<span class="boiler-name">${config().name}</span><span class="status" data-phase></span><time id="clock"></time>`:''}
- <select id="language-picker" aria-label="Language"><option value="uk">UA</option><option value="en">EN</option><option value="ru">RU</option></select></div>`;
+ <select id="language-picker" aria-label="Language"><option value="uk">UA</option><option value="en">EN</option></select></div>`;
  document.getElementById('language-picker').value=settings.language;
  if(!state){disposeViewer();ui.innerHTML=menu();return;}
  const nav=['work','piping','split','model','trend','events','exercise','docs','settings'];
@@ -868,7 +879,7 @@ function update(){
   el.disabled=state.mode==='study'||(state.ctl.control==='auto'&&['power','air','feed'].includes(k));
  });
  document.querySelectorAll('[data-demand]').forEach(el=>{el.textContent=number((r.demand?.[el.dataset.demand]??0)*3.6,2)+' t/h';});
- document.querySelectorAll('[data-user]').forEach(el=>{const on=state.ctl.loads[el.dataset.user]>0;el.setAttribute('aria-pressed',String(on));el.textContent=tx(on?'on':'off');});
+ document.querySelectorAll('[data-user]').forEach(el=>{const on=state.ctl.loads[el.dataset.user]>0;el.disabled=state.mode==='study';el.setAttribute('aria-pressed',String(on));el.textContent=tx(on?'on':'off');});
  document.querySelectorAll('[data-light]').forEach(el=>{el.classList.toggle('lit',!!(r[el.dataset.light]||state.ctl.lamp));});
  document.querySelectorAll('[data-act="start"],[data-act="stop"],[data-act="estop"],[data-act="release"],[data-act="ack"],[data-act="reset"]').forEach(el=>{el.disabled=state.mode==='study';});
  if(tab==='trend')chart();
@@ -903,6 +914,7 @@ function beginTask(){
  paused=false;speed=1;tab='work';shell();
 }
 const actions={
+ 'study-hint'(){const notice=document.querySelector('.study-notice');notice.hidden=false;notice.scrollIntoView({block:'nearest'});},
  menu(){state=null;paused=false;shell();},
  pause(){paused=!paused;const el=document.querySelector('[data-act="pause"]');if(el)el.textContent=tx(paused?'resume':'pause');update();},
  restart(){if(state.mode==='study'){tab='model';shell();return;}
